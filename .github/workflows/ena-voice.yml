@@ -24,5 +24,6 @@ jobs:
           git add ena-sleep/audio/*.mp3
           if ! git diff --cached --quiet; then
             git commit -m "Generate Taiwanese neural voice clips"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
