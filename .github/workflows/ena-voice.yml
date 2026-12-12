@@ -1,0 +1,28 @@
+name: Generate ENA Taiwan voice clips
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ena-sleep/generate_voice.py'
+      - '.github/workflows/ena-voice.yml'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install edge-tts
+      - run: python ena-sleep/generate_voice.py
+      - name: Commit generated voice clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ena-sleep/audio/*.mp3
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate Taiwanese neural voice clips"
+            git push
+          fi
